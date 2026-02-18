@@ -1,0 +1,76 @@
+<div class="add-task-page-container">
+     <div>
+        <button class="back-btn" routerLink="/list-task">Back to List</button>
+    </div>
+    
+    
+    <header>
+        <h1>Add Task</h1>
+    </header>
+
+   
+
+
+    <form class="add-task-form" [formGroup]="addTaskForm" (ngSubmit)="onSubmit()">
+        <div class="form-group">
+            <label for="title">Title:</label>
+            <input type="text" id="title" name="title" formControlName="title">
+        </div>
+
+        <div class="form-group">
+            <label for="description">Description:</label>
+            <textarea id="description" name="description" formControlName="description"></textarea>
+        </div>
+        <div class="form-group">
+            <label for="taskDate">Task Date:</label>
+            <input type="date" id="taskDate" name="taskDate" formControlName="taskDate">
+
+        </div>
+        <div class="form-group">
+            <label for="recurrent">Recurrent:</label>
+            <input type="checkbox" id="recurrent" name="recurrent" formControlName="recurrent">
+        </div>
+
+        <ng-container *ngIf="addTaskForm.get('recurrent')?.value">
+            <div class="form-group">
+                <label for="recurrentPeriod">Recurrent Period:</label>
+                <select id="recurrentPeriod" name="recurrentPeriod" formControlName="recurrentPeriod">
+                    <option value="">Select Period</option>
+                    <option value="weekly">Weekly</option>
+                    <option value="monthly">Monthly</option>
+                </select>
+            </div>
+        </ng-container>
+
+        <ng-container
+            *ngIf="addTaskForm.get('recurrent')?.value && addTaskForm.get('recurrentPeriod')?.value==='weekly'">
+            <div class="form-group">
+                <label for="recurrentWeekDay">Recurrent Week Day:</label>
+                <select id="recurrentWeekDay" name="recurrentWeekDay" formControlName="recurrentWeaklyDay">
+                    <option value="">Select Week Day</option>
+                    <option *ngFor="let day of weaklyRecurrentOptions" [value]="day.value">{{ day.value }}</option>
+                </select>
+            </div>
+
+        </ng-container>
+
+
+        <ng-container
+            *ngIf="addTaskForm.get('recurrent')?.value && addTaskForm.get('recurrentPeriod')?.value==='monthly'">
+            <div class="form-group">
+                <label for="recurrentMonthDay">Recurrent Month Day:</label>
+                <select id="recurrentMonthDay" name="recurrentMonthDay" formControlName="recurrentMonthDay">
+                    <option value="">Select Month Day</option>
+                    <option *ngFor="let day of monthlyRecurrentOptions" [value]="day.value">{{ day.value }}</option>
+                </select>
+            </div>
+
+        </ng-container>
+
+
+        <div class="button-container">
+            <button class="button-btn" type="submit">Add Task</button>
+        </div>
+
+    </form>
+</div>

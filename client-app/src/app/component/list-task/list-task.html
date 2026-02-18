@@ -1,0 +1,27 @@
+<div class="list-container">
+    <header>
+        <h1>Task List</h1>
+        <button class="button-btn" routerLink="/add-task">Add Task</button>
+    </header>
+
+    <ul>
+        <li *ngFor="let task of tasks">
+            <p><strong>Title:</strong> {{ task.title }}</p>
+            <p><strong>Description:</strong> {{ task.description }}</p>
+            <p><strong>Task Date:</strong> {{ task.taskDate | date }}</p>
+            <p><strong>Recurrent:</strong> {{ task.recurrent ? 'Yes' : 'No' }}</p>
+            <ng-container *ngIf="task.recurrent">
+                <p><strong>Recurrent Period:</strong> {{ task.recurrentPeriod }}</p>
+                <ng-container *ngIf="task.recurrentPeriod === 'weekly'">
+                    <p><strong>Recurrent Week Day:</strong> {{ task.recurrentWeaklyDay }}</p>
+                </ng-container>
+                <ng-container *ngIf="task.recurrentPeriod === 'monthly'">
+                    <p><strong>Recurrent Month Day:</strong> {{ task.recurrentMonthDay }}</p>
+                </ng-container>
+            </ng-container>
+
+        </li>
+
+    </ul>
+
+</div>
